@@ -1,0 +1,125 @@
+server:
+  port: 8080
+  shutdown: graceful
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+spring:
+  application:
+    name: core-api
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/moneytrail}
+    username: ${SPRING_DATASOURCE_USERNAME:moneytrail}
+    password: ${SPRING_DATASOURCE_PASSWORD:dev_postgres_change_me}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6380}
+      password: ${SPRING_DATA_REDIS_PASSWORD:}
+      timeout: 2s
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:moneytrail-core-api}
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      enable-auto-commit: false
+    listener:
+      ack-mode: record
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+    prometheus:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  otlp:
+    tracing:
+      transport: grpc
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://otel-collector:4317}
+  tracing:
+    sampling:
+      probability: 1.0
+
+app:
+  service:
+    version: 0.1.0
+  jwt:
+    secret: ${JWT_SECRET:dev-only-insecure-jwt-secret-must-be-at-least-64-characters-long-change-in-prod}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+    issuer: moneytrail-core-api
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3001,http://127.0.0.1:3001}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    auth-per-minute: ${RATE_LIMIT_AUTH_PER_MINUTE:20}
+    public-per-minute: ${RATE_LIMIT_PUBLIC_PER_MINUTE:60}
+    api-per-minute: ${RATE_LIMIT_API_PER_MINUTE:120}
+    # Comma-separated trusted reverse-proxy addresses or CIDR blocks. Empty means
+    # X-Forwarded-For is ignored and the socket peer address is always used.
+    trusted-proxies: ${RATE_LIMIT_TRUSTED_PROXIES:}
+  seed:
+    demo-users: ${SEED_DEMO_USERS:false}
+    admin-password: ${DEMO_ADMIN_PASSWORD:MoneyTrail!Admin2026}
+    investigator-password: ${DEMO_INVESTIGATOR_PASSWORD:MoneyTrail!Inv2026}
+    analyst-password: ${DEMO_ANALYST_PASSWORD:MoneyTrail!Analyst2026}
+  internal:
+    service-token: ${INTERNAL_SERVICE_TOKEN:dev-only-internal-service-token-change-in-prod}
+    intelligence-api-url: ${INTELLIGENCE_API_URL:http://intelligence-api:8000}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+    topic-prefix: ${KAFKA_TOPIC_PREFIX:moneytrail}
+    enabled: ${KAFKA_ENABLED:true}
+  stream:
+    buffer-key: ${STREAM_BUFFER_KEY:moneytrail:events}
+    buffer-max-length: ${STREAM_BUFFER_MAX_LENGTH:2000}
+    dedup-ttl-seconds: ${STREAM_DEDUP_TTL_SECONDS:3600}
+    heartbeat-ms: ${STREAM_HEARTBEAT_MS:20000}
+    max-connections: ${STREAM_MAX_CONNECTIONS:500}
+    replay-tail: ${STREAM_REPLAY_TAIL:25}
+    replay-limit: ${STREAM_REPLAY_LIMIT:200}
+    # 0 means no server-side timeout; browsers reconnect with Last-Event-ID after network drops.
+    emitter-timeout-ms: ${STREAM_EMITTER_TIMEOUT_MS:0}

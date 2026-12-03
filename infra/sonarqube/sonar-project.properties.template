@@ -1,0 +1,11 @@
+# MONEY TRAIL — SonarQube Project Properties Template
+sonar.projectKey=moneytrail
+sonar.projectName=MONEY TRAIL
+sonar.projectVersion=0.1.0
+sonar.sourceEncoding=UTF-8
+
+sonar.sources=apps/web/src,services/core-api/src/main,services/intelligence-api/app
+sonar.tests=apps/web/tests,services/core-api/src/test,services/intelligence-api/tests
+sonar.exclusions=**/node_modules/**,**/.next/**,**/target/**,**/.venv/**,data/raw/**,**/artifacts/**
+sonar.python.version=3.12
+sonar.java.source=21

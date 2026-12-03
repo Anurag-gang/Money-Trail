@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://mt-test-pg:5432/moneytrail_test}
+    username: ${SPRING_DATASOURCE_USERNAME:moneytrail}
+    password: ${SPRING_DATASOURCE_PASSWORD:test_postgres_pass}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:mt-test-redis}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:test_redis_pass}
+  # No Kafka broker in the test environment: the pipeline falls back to the in-process fan-out.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+management:
+  tracing:
+    enabled: false
+
+app:
+  jwt:
+    secret: test-only-jwt-secret-must-be-at-least-64-characters-long-for-hs256-signing
+    expiration-seconds: 3600
+  kafka:
+    enabled: false
+  seed:
+    demo-users: true

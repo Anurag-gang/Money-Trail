@@ -1,0 +1,29 @@
+{
+  "name": "money-trail-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:unit": "node --test tests/unit/*.test.ts",
+    "test:list": "playwright test --list",
+    "verify:infra": "node scripts/verify-infra.mjs",
+    "verify:offline": "npm run typecheck && npm run lint && npm run test:unit && npm run verify:infra && npm run test:list",
+    "verify:live": "node scripts/verify-infra.mjs --live",
+    "test": "playwright test",
+    "test:tier1": "playwright test --project=tier1-desktop --project=tier1-mobile",
+    "test:tier2": "playwright test --project=tier2-functional --project=tier2-reduced-motion --project=tier2-no-webgl",
+    "test:tier3": "playwright test --project=tier3-integration",
+    "test:tier4": "playwright test --project=tier4-journeys"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^9.39.5",
+    "eslint-plugin-playwright": "^2.12.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

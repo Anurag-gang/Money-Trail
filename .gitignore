@@ -1,0 +1,78 @@
+# =============================================================================
+# MONEY TRAIL — Git Ignore Rules
+# =============================================================================
+
+# Environment & Secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+secrets/
+
+# Agent / Teamwork Metadata & Editor / OS
+.agents/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python (services/intelligence-api)
+**/__pycache__/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Java / Maven (services/core-api)
+**/target/
+target/
+*.jar
+*.war
+!services/core-api/.mvn/wrapper/maven-wrapper.jar
+
+# Node / Next.js / Playwright (apps/web & e2e)
+**/node_modules/
+node_modules/
+.next/
+**/.next/
+apps/web/out/
+apps/web/coverage/
+apps/web/playwright-report/
+apps/web/test-results/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Data, ML Artifacts & Logs (keep data/fixtures/)
+data/raw/
+data/raw/*
+!data/fixtures/
+!data/fixtures/**
+artifacts/
+services/intelligence-api/artifacts/
+*.joblib
+*.pkl
+*.ubj
+*.model
+logs/
+*.log
+
+# SonarQube & Security Scans
+.scannerwork/
+.sonar/
+trivy-results*.json
+trivy-results*.sarif
